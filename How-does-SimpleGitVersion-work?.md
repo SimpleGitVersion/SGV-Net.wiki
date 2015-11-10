@@ -13,7 +13,7 @@ To understand it, try to forget the Git branches and consider the basics of Git:
 
 This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization. **We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
 
-#The SimpleGitVersion algorithm
+#The algorithm
 SimpleGitVersion can compute a set of PossibleVersions for any commit (named `C`) in the repository with the following algorithm:
   - Considering `P(C)`, all the parent commits of `C`.
   - We find the two maximal release tags in `P(C)`:
