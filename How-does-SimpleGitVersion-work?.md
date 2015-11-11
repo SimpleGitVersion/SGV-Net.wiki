@@ -30,4 +30,7 @@ SimpleGitVersion computes a set of PossibleVersions for any commit (let's call i
         - Keep in `S` only the versions that are smaller than `NNr`.
   - The possible versions for `C` is the union of the one or two `S` sets previously obtained.
 
-This is a simple algorithm that relies on the fact that the repository is 'valid': any tagged commit must be tagged with a version greater than any version appearing among its parent commits.
+This is a simple algorithm (we removed the handling of the _StartingVersionForCSemVer_) that relies on the fact that the repository is 'valid': any tagged commit must be tagged with a version greater than any version appearing among its parent commits.
+
+There are possible options to this algorithm (but currently none are implemented). Even if it works well, this is totally open to discussion.  
+
