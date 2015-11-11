@@ -14,11 +14,20 @@ To understand it, try to forget the Git branches and consider the basics of Git:
 This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization. **We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
 
 #The algorithm
-SimpleGitVersion can compute a set of PossibleVersions for any commit (named `C`) in the repository with the following algorithm:
+SimpleGitVersion computes a set of PossibleVersions for any commit (let's call it `C`) in the repository with the following (rouggly formalized) algorithm:
+  - Considering the set of existing versions that exist in the repository (all existing versions excluding the version applied to `C` if it exists): `EV`
   - Considering `P(C)`, all the parent commits of `C`.
-  - We find the two maximal release tags in `P(C)`:
-    - The Maximal Tag that appears in `P(C)`.
-    - The Maximal Content Tag that appears in `P(C)`.
-  - TOBECONTINUED
+  - Computes the Base Versions `Bv` of `C` based on:
+    - `Tc` = The Maximal Version Tag that appears in `P(C)`.
+    - `Mc` = The Maximal Version Tag or Content Tag that appears in `P(C)`.
+    - `0v` = The special no-version Tag.
+    - Base Versions are: `Bv` = {`Tc`, `Mc`} or {`Tc`} or {`Mc`} or {`0v`} (when there is no `Tc` nor `Cc`).
+  - For each `vBase` version in `Bv`, computes the successors of `vBase`
+      - Consider the nearest next released: `NNr` = smallest version in `EV` greater than `vBase`.
+      - Initializes `S` with the set of direct successors of `vBase`.
+      - If `NNr` exists:
+        - Keep in `S` only the versions that are patches (PatchRelease & PatchPreRelease).
+        - Keep in `S` only the versions that are smaller than `NNr`.
+  - The possible versions for `C` is the union of the one or two `S` sets previously obtained.
 
-
+This is a simple algorithm that relies on the fact that the repository is 'valid': any tagged commit must be tagged with a version greater than any version appearing among its parent commits.
