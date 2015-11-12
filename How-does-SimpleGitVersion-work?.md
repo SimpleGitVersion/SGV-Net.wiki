@@ -1,4 +1,4 @@
-#Git Basics
+##Git Basics
 CSemVer (http://csemver.org) can be applied to Git repository: this is the goal of the SimpleGitVersion project.
 To understand it, try to forget the Git branches and consider the basics of Git:
   - A commit point has a ‘content’: its ‘File tree’ is our ‘base of code’.
@@ -13,7 +13,7 @@ To understand it, try to forget the Git branches and consider the basics of Git:
 
 This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization. **We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
 
-#The algorithm
+##The algorithm
 SimpleGitVersion computes a set of PossibleVersions for any commit (let's call it `C`) in the repository with the following (rouggly formalized) algorithm:
   - Considering the set of existing versions that exist in the repository (all existing versions excluding the version applied to `C` if it exists): `EV`
   - Considering `P(C)`, all the parent commits of `C`.
@@ -32,5 +32,5 @@ SimpleGitVersion computes a set of PossibleVersions for any commit (let's call i
 
 This is a simple algorithm (we removed the handling of the _StartingVersionForCSemVer_) that relies on the fact that the repository is 'valid': any tagged commit must be tagged with a version greater than any version appearing among its parent commits.
 
-There are possible options to this algorithm (but currently none are implemented). Even if it works well, this is totally open to discussion.  
+There are possible options to this algorithm (but currently none are implemented). Even if this simple version works well, there are rooms for improvement.  
 
