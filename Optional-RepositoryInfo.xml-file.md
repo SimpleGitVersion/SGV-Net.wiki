@@ -2,7 +2,7 @@ This xml ([schema](https://github.com/SimpleGitVersion/SGV-Net/blob/master/Simpl
 
 This file can define options like CI builds or StartingVersionForCSemVer that drives the behavior of *SimpleGitVersion.Core*.
 
-#StartingVersionForCSemVer
+##StartingVersionForCSemVer
 
 This defines the first version that should be considered in the repository:
 
@@ -15,7 +15,7 @@ When this version is specified, any existing commit tag with a version lower tha
 
 Another possible use is when for any reason one need to boost the actual version: jumping from any current version (lower than a target) to the target, skipping any intermediate version can be done by setting the StartingVersionForCSemVer to the wanted target.  
  
-#Branches that support CI-Builds
+##Branches that support CI-Builds
 
 Specifying which branches should generate CI-Builds assemlies and/or packages is easy:
 
@@ -31,7 +31,7 @@ The `VersionName` and `CIVersionMode` are optional.
   - When `VersionName` is not specified the branch name is used as the CI-Build identifier.
   - When `CIVersionMode` is not specified `LastReleaseBased` mode is used. `ZeroTimed` mode must be explicitly specified.
 
-#Ignoring local modifications to specific files
+##Ignoring local modifications to specific files
     
     <?xml version=""1.0"" encoding=""utf-8""?>
     <RepositoryInfo xmlns=""http://csemver.org/schemas/2015"">
@@ -43,7 +43,7 @@ The `VersionName` and `CIVersionMode` are optional.
 
 This can be used if for any reason some files should (or can safely) be ignored in terms of local changes: uncommitted changes for these files will be ignored. 
 
-#Debugging
+##Debugging
 
 This is a dangerous option since it ignores any locally modified files.
 
