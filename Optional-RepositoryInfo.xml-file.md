@@ -22,9 +22,26 @@ Specifying which branches should generate CI-Builds assemlies and/or packages is
     <?xml version="1.0" encoding="utf-8"?>
     <RepositoryInfo xmlns="http://csemver.org/schemas/2015">
       <Branches>
+        <Branch Name="develop" />
         <Branch Name="master" VersionName="explore" CIVersionMode="LastReleaseBased" />
       </Branches>
     </RepositoryInfo>
+
+The `VersionName` and `CIVersionMode` are optional.
+  - When `VersionName` is not specified the branch name is used as the CI-Build identifier.
+  - When `CIVersionMode` is not specified `LastReleaseBased` mode is used. `ZeroTimed` mode must be explicitly specified.
+
+#Ignoring local modifications to specific files
+    
+    <?xml version=""1.0"" encoding=""utf-8""?>
+    <RepositoryInfo xmlns=""http://csemver.org/schemas/2015"">
+      <IgnoreModifiedFiles>
+        <Add>SharedKey.snk</Add>
+        <Add>src/Project/ReleaseNotes.txt</Add>
+      </IgnoreModifiedFiles>
+    </RepositoryInfo>
+
+This can be used if for any reason some files should (or can safely) be ignored in terms of local changes: uncommitted changes for these files will be ignored. 
 
 #Debugging
 
