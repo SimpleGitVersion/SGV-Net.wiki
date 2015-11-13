@@ -1,0 +1,6 @@
+Each CSemVer version is associated to a unique number between 1 (v0.0.0-alpha) and 4000050000000000000 (v99999.49999.9999). This number requires 63 bits: positive long (signed 64 bits integer) is enough.
+
+The windows FILEVERSION is a binary version number for the file that is displayed in the property window. The version consists of two 32-bit integers, defined by four 16-bit integers. SimpleGitVersion uses the whole 64 bits for the file version: the CSemVer version is multiplied by 2 and when generating a CI-Build, 1 is added.
+
+![File properties for CI-Build: file version is odd.](https://raw.githubusercontent.com/SimpleGitVersion/SimpleGitVersion.github.io/master/resources/WindowsFileProperties-CI.png) 
+
