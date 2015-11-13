@@ -28,7 +28,7 @@ Specifying which branches should generate CI-Builds assemlies and/or packages is
     </RepositoryInfo>
 
 The `VersionName` and `CIVersionMode` are optional.
-  - When `VersionName` is not specified the branch name is used as the CI-Build identifier.
+  - When `VersionName` is not specified the branch name is used as the CI-Build identifier. To be able to generate CI-Build versions that fit into NuGet V2 package name, the `VersionName` must not exceed 8 characters.
   - When `CIVersionMode` is not specified `LastReleaseBased` mode is used. `ZeroTimed` mode must be explicitly specified.
 
 ##Ignoring local modifications to specific files
