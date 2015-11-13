@@ -8,7 +8,7 @@ For CI-Build, file version is odd. For a release, the file version is even:
 
 ![File properties for release: file version is even.](https://raw.githubusercontent.com/SimpleGitVersion/SimpleGitVersion.github.io/master/resources/WindowsFileProperties-alpha.png)
 
-When the release is invalid, the file version is 0.0.0.0 (and the is the error message).
+When the release is invalid, the file version is 0.0.0.0 (and the _Product Version_ contains the error message).
 
 ![File properties for invalid release: file version is zero.](https://raw.githubusercontent.com/SimpleGitVersion/SimpleGitVersion.github.io/master/resources/WindowsFileProperties-Invalid.png)
 
