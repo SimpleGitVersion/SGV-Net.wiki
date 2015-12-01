@@ -14,23 +14,24 @@ To understand it, try to forget the Git branches and consider the basics of Git:
 This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization. **We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
 
 ##The algorithm
-SimpleGitVersion computes a set of PossibleVersions for any commit (let's call it `C`) in the repository with the following (rouggly formalized) algorithm:
-  - Considering the set of existing versions that exist in the repository (all existing versions excluding the version applied to `C` if it exists): `EV`
+SimpleGitVersion can compute two sets of versions for any commit `C` in the repository.
+The first step is to compute the Base Versions (`Bv`) of `C`:
+
   - Considering `P(C)`, all the parent commits of `C`.
   - Computes the Base Versions `Bv` of `C` based on:
-    - `Tc` = The Maximal Version Tag that appears in `P(C)`.
-    - `Mc` = The Maximal Version Tag or Content Tag that appears in `P(C)`.
-    - `0v` = The special no-version Tag.
-    - Base Versions are: `Bv` = {`Tc`, `Mc`} or {`Tc`} or {`Mc`} or {`0v`} (when there is no `Tc` nor `Cc`).
-  - For each `vBase` version in `Bv`, computes the successors of `vBase`
-      - Consider the nearest next released: `NNr` = smallest version in `EV` greater than `vBase`.
-      - Initializes `S` with the set of direct successors of `vBase`.
-      - If `NNr` exists:
-        - Keep in `S` only the versions that are patches (PatchRelease & PatchPreRelease).
-        - Keep in `S` only the versions that are smaller than `NNr`.
-  - The possible versions for `C` is the union of the one or two `S` sets previously obtained.
+    - `Tc` = The greatest Version Tag that appears in `P(C)`.
+    - `Mc` = The greatest Version Tag or Content Tag that appears in `P(C)`.
+    - `0v` = The special no-version Tag (its successors are the Very First Possible Versions).
+    - Base Versions are: `Bv` = {`Tc`, `Mc`}, {`Tc`}, {`Mc`} or {`0v`} (when there is no `Tc` nor `Mc`).
 
-This is a simple algorithm (we removed the handling of the _StartingVersionForCSemVer_) that relies on the fact that the repository is 'valid': any tagged commit must be tagged with a version greater than any version appearing among its parent commits.
+Based on these (at most) two versions for `C`, the PossibleVersions and PossibleVersionsStrict are computed.  
 
-There are possible options to this algorithm (but currently none are implemented). Even if this simple version works well, there are rooms for improvement.  
+### PossibleVersions (the `AllSuccessors` mode)
+
+This set is the union of the direct successors of the commit point's Base Versions from which any version greater or equal to any existing version in the repository is excluded.
+
+### PossibleVersionsStrict (the `Restricted` mode)
+
+This set is a subset of the `PossibleVersion`: any version that has an existing successor in the repository and is not a patch is excluded.
+
 
