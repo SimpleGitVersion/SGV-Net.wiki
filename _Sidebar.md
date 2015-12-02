@@ -3,6 +3,7 @@
 [Configuring RepositoryInfo.xml](https://github.com/SimpleGitVersion/SGV-Net/wiki/Optional-RepositoryInfo.xml-file)  
 - [StartingVersionForCSemVer](https://github.com/SimpleGitVersion/SGV-Net/wiki/Optional-RepositoryInfo.xml-file#startingversionforcsemver)
 - [PossibleVersionsMode]()
+- [CI builds](Optional-RepositoryInfo.xml-file#branches-that-support-ci-builds)
 
 [How it works?](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F)
 - [Git Basics](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F#git-basics)
