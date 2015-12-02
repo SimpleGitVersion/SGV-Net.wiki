@@ -1,3 +1,10 @@
+## AssemblyVersion
+The assembly version consists only of the Major.Minor numbers: the third and fourth numbers are always 0. This follows the semantic versioning rules: a patch can always replaces a version.
+
+## AssemblyInformationalVersion
+The informational version is displayed in the file's property window (see captures below). SimpleGitVersion 
+
+## Windows File Version (AssemblyFileVersion)
 Each CSemVer version is associated to a unique number between 1 (v0.0.0-alpha) and 4000050000000000000 (v99999.49999.9999). This number requires 63 bits: a positive long (signed 64 bits integer) is enough.
 
 The windows FILEVERSION is a binary version number for the file that is displayed in the property window. The version consists of two 32-bit integers, defined by four 16-bit integers. SimpleGitVersion uses the whole 64 bits for the file version: the CSemVer version is multiplied by 2 and when generating a CI-Build, 1 is added.
