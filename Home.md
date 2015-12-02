@@ -8,7 +8,7 @@ SimpleGitVersion currently implements 3 tools:
   - **SimpleGitVersion.DNXCommands** offers the same version attributes generation for DNX projects (project.json). 
   - **SimpleGitVersion.Cake** enables Cake build system (http://cakebuild.net/) to use CSemVer.
 
-SimpleGitVersion supports a few configurations (mainly to define which branches will produce CI-Build) thanks to an optional RepositoryInfo.xml file.
+SimpleGitVersion supports a few configurations (like defining which branches will produce CI-Build) thanks to an optional [RepositoryInfo.xml](https://github.com/SimpleGitVersion/SGV-Net/wiki/Optional-RepositoryInfo.xml-file) file.
 
 The 3 tools are thin adapters around SimpleGitVersion.Core that implement the actual code (and can be used as-is). SimpleGitVersion.Core only depends on https://github.com/libgit2/libgit2sharp to interact with Git repository.
 
