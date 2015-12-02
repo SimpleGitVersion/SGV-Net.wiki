@@ -14,6 +14,5 @@
 ¤ [Assembly](Version-numbers#assemblyversion)  
 ¤ [Informational](Version-numbers#assemblyinformationalversion)  
 ¤ [File](Version-numbers#windows-file-version-assemblyfileversion)  
-Misc  
-¤ [About Versioning](About-Versions)  
-¤ [Thanks](Many-thanks-to-our-dependencies!)  
+[**About**](About)  
+
