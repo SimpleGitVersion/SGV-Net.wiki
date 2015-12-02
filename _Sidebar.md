@@ -11,6 +11,12 @@
 - [The algorithm](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F#the-algorithm)
 - [PossibleVersions & PossibleVersionsStrict](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F#possibleversions-the-allsuccessors-mode)
 
+[Version numbers](https://github.com/SimpleGitVersion/SGV-Net/wiki/Version-numbers)
+- [Assembly]()
+- [Informational]()
+- [File]()
+
+
 Misc
 - [About Versioning](https://github.com/SimpleGitVersion/SGV-Net/wiki/About-Versions)
 - [Thanks](https://github.com/SimpleGitVersion/SGV-Net/wiki/Many-thanks-to-our-dependencies!)
