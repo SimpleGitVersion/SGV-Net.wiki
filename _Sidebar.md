@@ -1,4 +1,5 @@
-- [Home](https://github.com/SimpleGitVersion/SGV-Net/wiki/)
+- [Home]()
 - [Installing SimpleGitVersion](https://github.com/SimpleGitVersion/SGV-Net/wiki/Installing-SimpleGitVersion)
 - Misc
-  - [Thanks]()
+  - [About Versioning][https://github.com/SimpleGitVersion/SGV-Net/wiki/About-Versionning]
+  - [Thanks](https://github.com/SimpleGitVersion/SGV-Net/wiki/Many-thanks-to-our-dependencies!)
