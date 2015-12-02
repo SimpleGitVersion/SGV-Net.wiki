@@ -43,44 +43,44 @@ In a repository with v4.2.0 and v5.0.0, commits based on the v4.2.0 can not be v
 Instead of describing the algorithm, it is simpler to directly expose the code:
 
 ````csharp
-        void ComputePossibleVersions()
+void ComputePossibleVersions()
+{
+    var allVersions = _tagCollector.ExistingVersions.Versions;
+
+    // Special case: there is no existing versions (other than this that is skipped if it exists) but
+    // there is a startingVersionForCSemVer, every commit may be the first one. 
+    if( _tagCollector.StartingVersionForCSemVer != null 
+        && (allVersions.Count == 0 || (allVersions.Count == 1 && ThisTag != null)) )
+    {
+        _possibleVersionsStrict = _possibleVersions = new[] { _tagCollector.StartingVersionForCSemVer };
+    }
+    else
+    {
+        var versions = allVersions.Where( c => c != _thisCommit );
+
+        List<ReleaseTagVersion> possible = new List<ReleaseTagVersion>();
+        List<ReleaseTagVersion> possibleStrict = new List<ReleaseTagVersion>();
+        foreach( ReleaseTagVersion b in GetBaseVersions() )
         {
-            var allVersions = _tagCollector.ExistingVersions.Versions;
-
-            // Special case: there is no existing versions (other than this that is skipped if it exists) but
-            // there is a startingVersionForCSemVer, every commit may be the first one. 
-            if( _tagCollector.StartingVersionForCSemVer != null 
-                && (allVersions.Count == 0 || (allVersions.Count == 1 && ThisTag != null)) )
+            // The base version b can be null here: a null version tag correctly generates 
+            // the very first possible versions (and the comparison operators handle null).
+            var nextReleased = versions.FirstOrDefault( c => c.ThisTag > b );
+            var successors = ReleaseTagVersion.GetDirectSuccessors( false, b );
+            foreach( var v in successors.Where( v => v > _tagCollector.StartingVersionForCSemVer 
+                                                     && (nextReleased == null || v < nextReleased.ThisTag) ) )
             {
-                _possibleVersionsStrict = _possibleVersions = new[] { _tagCollector.StartingVersionForCSemVer };
-            }
-            else
-            {
-                var versions = allVersions.Where( c => c != _thisCommit );
-
-                List<ReleaseTagVersion> possible = new List<ReleaseTagVersion>();
-                List<ReleaseTagVersion> possibleStrict = new List<ReleaseTagVersion>();
-                foreach( ReleaseTagVersion b in GetBaseVersions() )
+                if( !possible.Contains( v ) )
                 {
-                    // The base version b can be null here: a null version tag correctly generates 
-                    // the very first possible versions (and the comparison operators handle null).
-                    var nextReleased = versions.FirstOrDefault( c => c.ThisTag > b );
-                    var successors = ReleaseTagVersion.GetDirectSuccessors( false, b );
-                    foreach( var v in successors.Where( v => v > _tagCollector.StartingVersionForCSemVer 
-                                                             && (nextReleased == null || v < nextReleased.ThisTag) ) )
+                    possible.Add( v );
+                    if( nextReleased == null || v.IsPatch )
                     {
-                        if( !possible.Contains( v ) )
-                        {
-                            possible.Add( v );
-                            if( nextReleased == null || v.IsPatch )
-                            {
-                                possibleStrict.Add( v );
-                            }
-                        }
+                        possibleStrict.Add( v );
                     }
                 }
-                _possibleVersions = possible;
-                _possibleVersionsStrict = possibleStrict;
             }
         }
+        _possibleVersions = possible;
+        _possibleVersionsStrict = possibleStrict;
+    }
+}
 ````
