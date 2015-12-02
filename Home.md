@@ -1,7 +1,7 @@
 # SimpleGitVersion = CSemVer ♥ Git
 CSemVer (http://csemver.org) provides a clear and strong definition for Semantic Versioning (http://semver.org). 
 
-SimpleGitVersion applies CSemVer to Git repositories for .Net projects. Both MSBuild/csproj and DNX/project.json are supported with a primary goal: **ensuring traceability**. Each and every produced assembly is stamped with version information that describes the source code base.
+SimpleGitVersion applies CSemVer to Git repositories for .Net projects. Both MSBuild/csproj and DNX/project.json are supported with a primary goal: **ensuring traceability and deployment reliability**. Each and every produced assembly is stamped with version information that describes the source code base.
  
 SimpleGitVersion currently implements 3 tools:
   - **SimpleGitVersionTask** is a MSBuild Task that dynamically generates version attributes during compilation.
