@@ -30,8 +30,57 @@ Based on these (at most) two versions for `C`, the PossibleVersions and Possible
 
 This set is the union of the direct successors of the commit point's Base Versions from which any version greater or equal to any existing version in the repository is excluded.
 
+This set of versions allow major versions to evolve independently a major subsequent version. This is typically the set to use for version that must offer "Long Term Support".
+
 ### PossibleVersionsStrict (the `Restricted` mode)
 
-This set is a subset of the `PossibleVersion`: any version that has an existing successor in the repository and is not a patch is excluded.
+This set is a subset of the `PossibleVersion`: any version that has an existing successor in the repository and is **not a patch** is excluded.
 
+In a repository with v4.2.0 and v5.0.0, commits based on the v4.2.0 can not be v4.3.0 or v4.4.0. However, v4.2.1-alpha (and other PreRelease versions) or v4.2.1 can be released.
 
+### The algorithm itself (C#)
+
+Instead of describing the algorithm, it is simpler to directly expose the code:
+
+````csharp
+        void ComputePossibleVersions()
+        {
+            var allVersions = _tagCollector.ExistingVersions.Versions;
+
+            // Special case: there is no existing versions (other than this that is skipped if it exists) but
+            // there is a startingVersionForCSemVer, every commit may be the first one. 
+            if( _tagCollector.StartingVersionForCSemVer != null 
+                && (allVersions.Count == 0 || (allVersions.Count == 1 && ThisTag != null)) )
+            {
+                _possibleVersionsStrict = _possibleVersions = new[] { _tagCollector.StartingVersionForCSemVer };
+            }
+            else
+            {
+                var versions = allVersions.Where( c => c != _thisCommit );
+
+                List<ReleaseTagVersion> possible = new List<ReleaseTagVersion>();
+                List<ReleaseTagVersion> possibleStrict = new List<ReleaseTagVersion>();
+                foreach( ReleaseTagVersion b in GetBaseVersions() )
+                {
+                    // The base version b can be null here: a null version tag correctly generates 
+                    // the very first possible versions (and the comparison operators handle null).
+                    var nextReleased = versions.FirstOrDefault( c => c.ThisTag > b );
+                    var successors = ReleaseTagVersion.GetDirectSuccessors( false, b );
+                    foreach( var v in successors.Where( v => v > _tagCollector.StartingVersionForCSemVer 
+                                                             && (nextReleased == null || v < nextReleased.ThisTag) ) )
+                    {
+                        if( !possible.Contains( v ) )
+                        {
+                            possible.Add( v );
+                            if( nextReleased == null || v.IsPatch )
+                            {
+                                possibleStrict.Add( v );
+                            }
+                        }
+                    }
+                }
+                _possibleVersions = possible;
+                _possibleVersionsStrict = possibleStrict;
+            }
+        }
+````
