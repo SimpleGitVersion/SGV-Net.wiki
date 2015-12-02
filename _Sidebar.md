@@ -2,6 +2,7 @@
 - [Installing SimpleGitVersion](https://github.com/SimpleGitVersion/SGV-Net/wiki/Installing-SimpleGitVersion)
 - [How it works?](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F)
   - [The algorithm](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F#the-algorithm)
+  - [PossibleVersions](https://github.com/SimpleGitVersion/SGV-Net/wiki/How-does-SimpleGitVersion-work%3F#possibleversions-the-allsuccessors-mode)
 - Misc
   - [About Versioning](https://github.com/SimpleGitVersion/SGV-Net/wiki/About-Versions)
   - [Thanks](https://github.com/SimpleGitVersion/SGV-Net/wiki/Many-thanks-to-our-dependencies!)
