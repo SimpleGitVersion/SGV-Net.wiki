@@ -47,8 +47,9 @@ void ComputePossibleVersions()
 {
     var allVersions = _tagCollector.ExistingVersions.Versions;
 
-    // Special case: there is no existing versions (other than this that is skipped if it exists) but
-    // there is a startingVersionForCSemVer, every commit may be the first one. 
+    // Special case: there is no existing versions (other than this 
+    // that is skipped if it exists) but there is a startingVersionForCSemVer,
+    // every commit may be the first one. 
     if( _tagCollector.StartingVersionForCSemVer != null 
         && (allVersions.Count == 0 || (allVersions.Count == 1 && ThisTag != null)) )
     {
@@ -68,9 +69,9 @@ void ComputePossibleVersions()
             // operators handle null).
             var nextReleased = versions.FirstOrDefault( c => c.ThisTag > b );
             var successors = ReleaseTagVersion.GetDirectSuccessors( false, b );
-            foreach( var v in successors
-                                  .Where( v => v > _tagCollector.StartingVersionForCSemVer 
-                                               && (nextReleased == null || v < nextReleased.ThisTag) ) )
+            foreach( ReleaseTagVersion v in successors
+                       .Where( v => v > _tagCollector.StartingVersionForCSemVer 
+                                    && (nextReleased == null || v < nextReleased.ThisTag) ) )
             {
                 if( !possible.Contains( v ) )
                 {
