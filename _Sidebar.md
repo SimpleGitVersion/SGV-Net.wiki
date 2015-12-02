@@ -1,9 +1,9 @@
 [Home]()  
 [Installing SimpleGitVersion](Installing-SimpleGitVersion)  
 [Configuring RepositoryInfo.xml](Optional-RepositoryInfo.xml-file)  
-- [StartingVersionForCSemVer](Optional-RepositoryInfo.xml-file#startingversionforcsemver)
-- [PossibleVersionsMode](Optional-RepositoryInfo.xml-file#possibleversionsmode)
-- [CI builds](Optional-RepositoryInfo.xml-file#branches-that-support-ci-builds)
+--[StartingVersionForCSemVer](Optional-RepositoryInfo.xml-file#startingversionforcsemver)
+--[PossibleVersionsMode](Optional-RepositoryInfo.xml-file#possibleversionsmode)
+--[CI builds](Optional-RepositoryInfo.xml-file#branches-that-support-ci-builds)
 
 [How it works?](How-does-SimpleGitVersion-work%3F)
 - [Git Basics](How-does-SimpleGitVersion-work%3F#git-basics)
