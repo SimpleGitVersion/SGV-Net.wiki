@@ -68,6 +68,8 @@ The `prebuild` command is described below.
 
 - `restore`: Restores project.json files that differ only by version properties for this solution. This can safely be called at anytime: if the local project.json differs from the committed version this will do nothing.
 
-- `info`: displays current version information when executed inside a Git working folder.
+- `info`: Displays current git version information when executed inside a Git working folder.
 
 The `update`/`restore` commands should be called before/after `dnu pack`.
+
+
