@@ -9,7 +9,7 @@
 [**How it works?**](How-does-SimpleGitVersion-work%3F)  
 ¤ [Git Basics](How-does-SimpleGitVersion-work%3F#git-basics)  
 ¤ [The algorithm](How-does-SimpleGitVersion-work%3F#the-algorithm)  
-¤ [PossibleVersions & PossibleVersionsStrict](How-does-SimpleGitVersion-work%3F#possibleversions-the-allsuccessors-mode)  
+¤ [PossibleVersions/PossibleVersionsStrict](How-does-SimpleGitVersion-work%3F#possibleversions-the-allsuccessors-mode)  
 [**Version numbers**](Version-numbers)  
 ¤ [Assembly](Version-numbers#assemblyversion)  
 ¤ [Informational](Version-numbers#assemblyinformationalversion)  
