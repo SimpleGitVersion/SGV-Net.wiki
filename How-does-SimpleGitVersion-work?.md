@@ -52,7 +52,8 @@ void ComputePossibleVersions()
     if( _tagCollector.StartingVersionForCSemVer != null 
         && (allVersions.Count == 0 || (allVersions.Count == 1 && ThisTag != null)) )
     {
-        _possibleVersionsStrict = _possibleVersions = new[] { _tagCollector.StartingVersionForCSemVer };
+        _possibleVersions = new[] { _tagCollector.StartingVersionForCSemVer };
+        _possibleVersionsStrict = _possibleVersions;
     }
     else
     {
@@ -62,12 +63,14 @@ void ComputePossibleVersions()
         List<ReleaseTagVersion> possibleStrict = new List<ReleaseTagVersion>();
         foreach( ReleaseTagVersion b in GetBaseVersions() )
         {
-            // The base version b can be null here: a null version tag correctly generates 
-            // the very first possible versions (and the comparison operators handle null).
+            // The base version b can be null here: a null version tag correctly 
+            // generates the very first possible versions (and the comparison 
+            // operators handle null).
             var nextReleased = versions.FirstOrDefault( c => c.ThisTag > b );
             var successors = ReleaseTagVersion.GetDirectSuccessors( false, b );
-            foreach( var v in successors.Where( v => v > _tagCollector.StartingVersionForCSemVer 
-                                                     && (nextReleased == null || v < nextReleased.ThisTag) ) )
+            foreach( var v in successors
+                                  .Where( v => v > _tagCollector.StartingVersionForCSemVer 
+                                               && (nextReleased == null || v < nextReleased.ThisTag) ) )
             {
                 if( !possible.Contains( v ) )
                 {
