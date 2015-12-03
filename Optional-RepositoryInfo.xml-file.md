@@ -27,7 +27,7 @@ on "Long Term Support" branches since this allows a 4.3.0 (and 4.4.0...etc.) to 
       <PossibleVersionsMode>AllSuccessors</PossibleVersionsMode>
     </RepositoryInfo>
 
-This PossibleVersionsMode and StartingVersionForCSemVer are enough to full drive the behavior of SimpleGitVersion. 
+This PossibleVersionsMode and StartingVersionForCSemVer are enough to fully drive the behavior of SimpleGitVersion. 
 
 ##Branches that support CI-Builds
 
@@ -42,8 +42,12 @@ Specifying which branches should generate CI-Builds assemblies and/or packages i
     </RepositoryInfo>
 
 The `VersionName` and `CIVersionMode` are optional.
-  - When `VersionName` is not specified the branch name is used as the CI-Build identifier. To be able to generate CI-Build versions that fit into NuGet V2 package name, the `VersionName` must not exceed 8 characters.
-  - When `CIVersionMode` is not specified `LastReleaseBased` mode is used. `ZeroTimed` mode must be explicitly specified.
+
+  - When specified `VersionName` overrides the branch `Name` as the CI-Build identifier. To be able to generate CI-Build versions that fit into NuGet V2 package name, the `VersionName` (or the branch `Name`) must not exceed 8 characters.
+  - CIVersionMode` can be:
+    - `None`: This suppress any CI builds as if the ```<Branch>``` element was not specified.
+    - `LastReleaseBased`: This is the default. Semantic versions computed in this mode are greater than the base release but lower than any subsequent release.
+    - `ZeroTimed`: The computed semantic version is a 0.0.0 version with a suffix that makes it lower than any actual package (ie. lower than v0.0.0-alpha that is the very first possible CSemVer version).
 
 ##Ignoring local modifications to specific files
     
