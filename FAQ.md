@@ -12,7 +12,7 @@ As you can see the base tag is added as the version build metadata.
 SimpleGitVersion uses the number of seconds between the commit's time and the 1<sup>st</sup> of january 2015,
 and this number of seconds is expressed in base 62 padded on 7 chars: 1000 years fit into 7 chars (the code is [here](https://github.com/SimpleGitVersion/SGV-Net/blob/e04201298cca140946aa822e70222e2ab12e055c/SimpleGitVersion.Core/RepositoryInfo/CIReleaseInfo.cs#L63)).
 
-The `--ci` is not possible with NuGet V2. The trick is to use an uppercase 'C' character ('C' < 'a' when compared lexically in ASCII sort order) and the base version is not appended as build metadata...
+The `--ci` trick is not possible with NuGet V2. The trick is to use an uppercase 'C' character ('C' < 'a' when compared lexically in ASCII sort order) and the base version is not appended as build metadata...
 
 > 0.0.0-Cdevelop-yI6aT
 
