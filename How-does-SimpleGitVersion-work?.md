@@ -40,7 +40,7 @@ This set of versions allow minor versions (with new features) to evolve independ
 
 This set is a subset of the `PossibleVersion`: any version that has an existing successor in the repository and is **not a patch** is excluded.
 
-In a repository with v4.2.0 and v5.0.0, commits based on the v4.2.0 can not be v4.3.0 or v4.4.0. However, v4.2.1-alpha (and other PreRelease versions) or v4.2.1 can be released.
+In a repository with v4.2.0 and v5.0.0, commits based on the v4.2.0 can not be v4.3.0 or v4.3.0-alpha. However, v4.2.1-alpha (and other PreRelease versions) or v4.2.1 can be released.
 
 ### The algorithm itself (C#)
 
