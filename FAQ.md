@@ -1,6 +1,6 @@
 ### Why does [CSemVer](https://csemver.org) define `ZeroBased` for CI-Builds and SimpleGitVersion uses `ZeroTimed` term?
 
-Good catch! The ZeroBased simply specifies that the 0.0.0 version must be used (with the prerelease --ci-[CIBuildName] ) but does not state how the prerelease part should be computed.
+Good catch! The ZeroBased simply specifies that the 0.0.0 version must be used (with the prerelease --ci-[CIBuildName]-XXX) but does not state what the XXX is.
 
 For its **semantic version (NuGet V3)**, SimpleGitVersion uses the commit's time down to the hundredth of a second: 
 
