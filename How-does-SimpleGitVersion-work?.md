@@ -22,17 +22,17 @@ The first step is to compute the Base Versions (`Bv`) of `C`:
   - Considering `P(C)`, all the parent commits of `C`.
   - Computes the Base Versions `Bv` of `C` based on:
     - `Tc` = The greatest Version Tag that appears in `P(C)`.
-    - `Mc` = The greatest Version Tag that appears on the commits' file tree (based on their ContentSHA) in `P(C)`.
+    - `Cc` = The greatest Version Tag that appears on the commits' file tree (ie. considering the ContentSHA) in `P(C)`.
     - `0v` = The special no-version Tag (its successors are the Very First Possible Versions).
     - Base Versions are: 
-      - `Bv` = {`Tc`, `Mc`} if `Mc` and `Tc` exists and `Mc` > `Tc`
-      - `Bv` = {`Tc`} if `Tc` exists and `Mc` does not exist or is lower or equal to `Tc`.
-      - `Bv` = {`Mc`} if there is no `Tc`
-      - `Bv` = {`0v`} when there is no `Tc` nor `Mc`.
+      - `Bv` = {`Tc`, `Cc`} if `Cc` and `Tc` exists and `Cc` > `Tc`
+      - `Bv` = {`Tc`} if `Tc` exists and `Cc` does not exist or is lower or equal to `Tc`.
+      - `Bv` = {`Cc`} if there is no `Tc`
+      - `Bv` = {`0v`} when there is no `Tc` nor `Cc`.
 
 Based on these (at most) two versions for `C`, the PossibleVersions and PossibleVersionsStrict are computed.  
 
-The [PossibleVersionsMode option](Optional-RepositoryInfo.xml-file#possibleversionsmode) enables to choose the actual set that will be used by SimpleGitVersion. 
+Note: The [PossibleVersionsMode option](Optional-RepositoryInfo.xml-file#possibleversionsmode) enables to choose the actual set that will be used by SimpleGitVersion. 
 
 ### PossibleVersions (the `AllSuccessors` mode)
 
