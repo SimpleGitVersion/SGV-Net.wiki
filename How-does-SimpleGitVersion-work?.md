@@ -7,11 +7,13 @@ To understand it, try to forget the Git branches and consider the basics of Git:
   - More than one commits can contain identical File trees and this is easy to detect: these File trees share the same SHA1 that we call ContentSHA.
   - A commit point is either:
     - An orphan (the initial commit in ‘master’ commit for instance)
-    - Based on a commit: it carries the differences between itself and its Parent.
+    - Based on one commit: it carries the differences between itself and its Parent.
     - Based on 2 (or more) commits: it merges its 2 (or more) Parents’ File tree into one File tree.
   - There can not be cycles in the graph. This is a classic DAG.
 
-This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization. **We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
+This is our playground for Git, no more no less. You may wonder where the branches are in this picture. We don’t use branches. Of course, branches help, they are important to organize the repository (and the work), but we consider them to live at a higher level of organization.
+
+**We are claiming that proper versioning can, and should, be achieved by considering only the commits and the topology of the repository.**
 
 ##The algorithm
 SimpleGitVersion can compute two sets of versions for any commit `C` in the repository.
@@ -26,7 +28,7 @@ The first step is to compute the Base Versions (`Bv`) of `C`:
 
 Based on these (at most) two versions for `C`, the PossibleVersions and PossibleVersionsStrict are computed.  
 
-The [PossibleVersionsMode option](Optional-RepositoryInfo.xml-file#possibleversionsmode) enables to choose the set that will be used. 
+The [PossibleVersionsMode option](Optional-RepositoryInfo.xml-file#possibleversionsmode) enables to choose the actual set that will be used by SimpleGitVersion. 
 
 ### PossibleVersions (the `AllSuccessors` mode)
 
