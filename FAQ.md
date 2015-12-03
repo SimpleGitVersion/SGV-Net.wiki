@@ -1,5 +1,3 @@
-# SimpleGitVersion Frequently Asked Questions
-
 ## Configuring RepositoryInfo.xml
 
 **What is the purpose of the CIVersionMode attribute ?**
