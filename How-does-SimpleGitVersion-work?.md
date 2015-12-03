@@ -26,11 +26,13 @@ The first step is to compute the Base Versions (`Bv`) of `C`:
 
 Based on these (at most) two versions for `C`, the PossibleVersions and PossibleVersionsStrict are computed.  
 
+The [PossibleVersionsMode option](Optional-RepositoryInfo.xml-file#possibleversionsmode) enables to choose the set that will be used. 
+
 ### PossibleVersions (the `AllSuccessors` mode)
 
 This set is the union of the direct successors of the commit point's Base Versions from which any version greater or equal to any existing version in the repository is excluded.
 
-This set of versions allow major versions to evolve independently a major subsequent version. This is typically the set to use for version that must offer "Long Term Support".
+This set of versions allow minor versions (with new features) to evolve independently of an existing major subsequent version. This is typically the one to use in branches for version that must offer "Long Term Support".
 
 ### PossibleVersionsStrict (the `Restricted` mode)
 
