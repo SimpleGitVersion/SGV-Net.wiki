@@ -22,11 +22,11 @@ The first step is to compute the Base Versions (`Bv`) of `C`:
   - Considering `P(C)`, all the parent commits of `C`.
   - Computes the Base Versions `Bv` of `C` based on:
     - `Tc` = The greatest Version Tag that appears in `P(C)`.
-    - `Mc` = The greatest Version Tag that appears on the commits' 'File Tree' in `P(C)`.
+    - `Mc` = The greatest Version Tag that appears on the commits' file tree (based on their ContentSHA) in `P(C)`.
     - `0v` = The special no-version Tag (its successors are the Very First Possible Versions).
     - Base Versions are: 
       - `Bv` = {`Tc`, `Mc`} if `Mc` and `Tc` exists and `Mc` > `Tc`
-      - `Bv` = {`Tc`} if `Tc` exists and `Mc` does not exist or is lower or equalt to `Tc`.
+      - `Bv` = {`Tc`} if `Tc` exists and `Mc` does not exist or is lower or equal to `Tc`.
       - `Bv` = {`Mc`} if there is no `Tc`
       - `Bv` = {`0v`} when there is no `Tc` nor `Mc`.
 
