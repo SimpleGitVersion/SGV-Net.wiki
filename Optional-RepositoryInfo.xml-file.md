@@ -47,7 +47,7 @@ Specifying which branches should generate CI-Builds assemblies and/or packages i
 The `VersionName` and `CIVersionMode` are optional.
 
   - When specified `VersionName` overrides the branch `Name` as the CI-Build identifier. To be able to generate CI-Build versions that fit into NuGet V2 package name, the `VersionName` (or the branch `Name`) must not exceed 8 characters.
-  - CIVersionMode` can be:
+  - `CIVersionMode` can be:
     - `None`: This suppress any CI builds as if the ```<Branch>``` element was not specified.
     - `LastReleaseBased`: This is the default. Semantic versions computed in this mode are greater than the base release but lower than any subsequent release.
     - `ZeroTimed`: The computed semantic version is a 0.0.0 version with a suffix that makes it lower than any actual package (ie. lower than v0.0.0-alpha that is the very first possible CSemVer version).
