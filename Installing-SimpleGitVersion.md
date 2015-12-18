@@ -33,7 +33,7 @@ During a build, logs are displayed (MSBuild outputs), for example:
 1>  SimpleGitVersionTask (0.8.0-beta): AssemblyVersion = '0.3', AssemblyFileVersion = '0.1.7711.64612', AssemblyInformationalVersion = '0.3.1 Sha:891237e2d0a3dc94207798e26a4c9e8f3c9e4d88 User:DESKTOP-5BQ4M95\olivi'.
 ```
 
-#DNX: SimpleGitVersion.DNXCommands:
+#DNX: SimpleGitVersion.DNXCommands
 ## Installation
 
 To install the command:
