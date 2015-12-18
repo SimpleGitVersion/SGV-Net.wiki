@@ -1,7 +1,7 @@
 [**Home**]()  
 [**Installing SimpleGitVersion**](Installing-SimpleGitVersion)  
 ¤ [MSBuild](Installing-SimpleGitVersion#msbuild-simplegitversiontask)  
-¤ [DNX](Installing-SimpleGitVersion#dnx-simplegitversiondnxcomands)  
+¤ [DNX](Installing-SimpleGitVersion#dnx-simplegitversiondnxcommands)  
 [**Configuring RepositoryInfo.xml**](Optional-RepositoryInfo.xml-file)  
 ¤ [StartingVersionForCSemVer](Optional-RepositoryInfo.xml-file#startingversionforcsemver)  
 ¤ [PossibleVersionsMode](Optional-RepositoryInfo.xml-file#possibleversionsmode)  
