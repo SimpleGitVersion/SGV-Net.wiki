@@ -47,7 +47,7 @@ To install the command:
 To uninstall it: 
 `dnu commands uninstall sgv`
 
-This installs the command here: %USERPROFILE%\.dnx\bin\packages\SimpleGitVersion.DNXCommands
+This installs the command here: %USERPROFILE%\\.dnx\bin\packages\SimpleGitVersion.DNXCommands
 
 Once installed, add this to any project.json file:
 ```
