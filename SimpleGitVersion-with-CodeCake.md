@@ -1,7 +1,7 @@
 Thanks to **SimpleGitVersion.Cake**, **SimpleGitVersion** can be used easily in **CodeCake**! It supports both **MSBuild** and **DNX** projects.
 For more informations on **CodeCake**, see: [wiki_url_code_cake ]
 
-# Install SimpleGitVersion in CodeCakeBuilder
+# Install
 
 ## MSBuild project
 Simply add a reference to `SimpleGitVersion.Core` and `SimpleGitVersion.Cake`
