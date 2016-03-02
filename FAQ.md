@@ -16,4 +16,4 @@ The `--ci` trick is not possible with NuGet V2. We use an uppercase 'C' characte
 
 > 0.0.0-Cdevelop-00yI6aT
 
-The code is [here](https://github.com/SimpleGitVersion/SGV-Net/blob/master/SimpleGitVersion.Core/RepositoryInfo/CIReleaseInfo.cs#L63-L68).
+The code is [here](https://github.com/SimpleGitVersion/SGV-Net/blob/master/SimpleGitVersion.Core/RepositoryInfo/CIReleaseInfo.cs#L90-L103).
