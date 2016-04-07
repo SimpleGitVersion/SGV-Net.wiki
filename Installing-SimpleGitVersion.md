@@ -74,7 +74,7 @@ The `update`/`restore` commands should be called before/after `dnu pack`.
 
 ## New "dotnet" support 
 
-Good news: SimpleGitVersion.DNXCommands can be used with dotnet core (of course, DNX must be installed). Integrating SimpleGitVersion just requires to  precompile command in the project.json file:
+Good news: SimpleGitVersion.DNXCommands can be used with dotnet core (of course, DNX must be installed). Integrating SimpleGitVersion is as simple as defining `precompile` command in the project.json file:
 
 ```
  "scripts": {
@@ -84,5 +84,7 @@ Good news: SimpleGitVersion.DNXCommands can be used with dotnet core (of course,
 
 The first one (prebuild) creates or updates the Properties/SGVVersionInfo.cs and the second one (update) updates the project.json file.
 
-Thanks to this, 'dotnet compile', 'dotnet build' and even 'dotnet pack' produce assemblies and NuGet packages with the correct versions. 
+Thanks to this, `dotnet compile`, `dotnet build` and even `dotnet pack` produce assemblies and NuGet packages with the correct version. And just like with DNX, a `sgv restore` reverts any changes to the project.json if (and only if) only the versions (from the current repository) in it differ from the ones in the git.
+
+This will do the job until we release a proper `dotnet-sgv` command. 
 
