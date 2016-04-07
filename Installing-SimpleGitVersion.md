@@ -84,7 +84,7 @@ Good news: SimpleGitVersion.DNXCommands can be used with dotnet core (of course,
 
 The first one (prebuild) creates or updates the Properties/SGVVersionInfo.cs and the second one (update) updates the project.json file.
 
-Thanks to this, `dotnet compile`, `dotnet build` and even `dotnet pack` produce assemblies and NuGet packages with the correct version. And just like with DNX, a `sgv restore` reverts any changes to the project.json if (and only if) only the versions (from the current repository) in it differ from the ones in the git.
+Thanks to this, `dotnet compile`, `dotnet build` and even `dotnet pack` produce assemblies and NuGet packages with the correct version. And just like with DNX, a `sgv restore` reverts any changes to the project.json files if (and only if) only the versions (from the current repository) in them differ from the ones in the git.
 
 This will do the job until we release a proper `dotnet-sgv` command. 
 
