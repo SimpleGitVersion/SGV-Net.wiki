@@ -64,7 +64,7 @@ The `prebuild` command is described below.
   - **AssemblyFileVersion** is set to the file version number (based on the CSemVer version number).
   - **AssemblyInformationalVersion** contains the expected NuGet package version followed by the commit SHA1 and the Machine\User that generated the assembly.
 
-- `update`: Updates version properties in project.json files based on Git repository.
+- `update`: Updates version properties in project.json files based on Git repository. Note that this update is "solution aware": internal references (references to projects that exists inside the current directory) are updated. 
 
 - `restore`: Restores project.json files that differ only by version properties for this solution. This can safely be called at anytime: if the local project.json differs from the committed version this will do nothing.
 
@@ -72,4 +72,17 @@ The `prebuild` command is described below.
 
 The `update`/`restore` commands should be called before/after `dnu pack`.
 
+## New "dotnet" support 
+
+Good news: SimpleGitVersion.DNXCommands can be used with dotnet core (of course, DNX must be installed). Integrating SimpleGitVersion just requires to  precompile command in the project.json file:
+
+```
+ "scripts": {
+        "precompile": [ "sgv prebuild", "sgv update" ]
+    },
+```
+
+The first one (prebuild) creates or updates the Properties/SGVVersionInfo.cs and the second one (update) updates the project.json file.
+
+Thanks to this, 'dotnet compile', 'dotnet build' and even 'dotnet pack' produce assemblies and NuGet packages with the correct versions. 
 
