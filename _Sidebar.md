@@ -1,7 +1,7 @@
 [**Home**]()  
 [**Configuring RepositoryInfo.xml**](Optional-RepositoryInfo.xml-file)  
 ¤ [StartingVersionForCSemVer](Optional-RepositoryInfo.xml-file#startingversionforcsemver)  
-¤ [OnlyPatch & SingleMajor](Optional-RepositoryInfo.xml-file#long-term-support-branches)  
+¤ [Long Term Support](Optional-RepositoryInfo.xml-file#long-term-support-branches)  
 ¤ [CI builds](Optional-RepositoryInfo.xml-file#branches-that-support-ci-builds)  
 [**How it works?**](How-does-SimpleGitVersion-work%3F)  
 ¤ [Git Basics](How-does-SimpleGitVersion-work%3F#git-basics)  
