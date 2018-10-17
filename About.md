@@ -3,7 +3,7 @@
 Please have a look at http://www.lionhack.com/2014/03/09/software-versioning-strategies/: this is a very good overview of the domain that explains .Net Version attributes, FileVersion attributes, version schemes, packages, etc. Of course, semantic versioning is a must: http://semver.org/
 
 To discover NuGet:
- - http://docs.nuget.org/create/versioning
+ - https://docs.microsoft.com/en-us/nuget/reference/package-versioning
  - http://www.xavierdecoster.com/semantic-versioning-auto-incremented-nuget-package-versions
  - NuGet - Top 10 NuGet (Anti-) Patterns: https://msdn.microsoft.com/en-us/magazine/jj851071.aspx 
  - http://haacked.com/archive/2011/10/24/semver-nuget-nightly-builds.aspx/ (even if it’s an old post, the discussion below the post is interesting)
