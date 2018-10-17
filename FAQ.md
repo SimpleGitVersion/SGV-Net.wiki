@@ -1,19 +1,18 @@
 ### Why does [CSemVer](https://csemver.org) define `ZeroBased` for CI-Builds and SimpleGitVersion uses `ZeroTimed` term?
 
-Good catch! The ZeroBased simply specifies that the 0.0.0 version must be used (with the prerelease --ci-[CIBuildName]-XXX) but does not state what the XXX is.
+Good catch! The ZeroBased simply specifies that the 0.0.0 version must be used (with the prerelease --ci.XXX.CIBuildName) but does not state what the XXX is.
+For its **semantic version**, SimpleGitVersion uses the commit's time down to the hundredth of a second: 
 
-For its **semantic version (NuGet V3)**, SimpleGitVersion uses the commit's time down to the hundredth of a second: 
-
-> 0.0.0--ci-develop.2015-03-14T19-06-24-42+v4.3.0-beta
+> 0.0.0--ci.2015-03-14T19-06-24-42.develop
 
 As you can see the base tag is added as the version build metadata.
 
 **To support NuGet V2**, things get a little bit more complicated because of the 20 characters limit.
 SimpleGitVersion uses the number of seconds between the commit's time and the 1<sup>st</sup> of january 2015,
-and this number of seconds is expressed in base 62 padded on 7 chars: 1000 years fit into 7 chars.
+and this number of seconds is expressed in base 36 padded on 7 chars: 1000 years fit into 7 chars.
 
-The `--ci` trick is not possible with NuGet V2. We use an uppercase 'C' character ('C' < 'a' when compared lexically in ASCII sort order) and the base version is not appended as build metadata.
+We also use `--` trick.
 
-> 0.0.0-Cdevelop-00yI6aT
+> 0.0.0--00yI6aT-develop
 
 The code is [here](https://github.com/SimpleGitVersion/SGV-Net/blob/master/SimpleGitVersion.Core/RepositoryInfo/CIReleaseInfo.cs#L90-L103).
