@@ -2,7 +2,13 @@
 The assembly version consists only of the Major.Minor numbers: the third and fourth numbers are always 0. This follows the semantic versioning rules and is "a common approach that gives you the ability to roll out hot fixes to your assembly without breaking existing applications that may be referencing it" (excerpt from [GitVersion documentation](https://gitversion.readthedocs.org/en/latest/more-info/variables/)). 
 
 ## AssemblyInformationalVersion
-The informational version is displayed in the file's property window (see captures below). SimpleGitVersion uses the NuGetVersion (V2) followed by the the SHA1 of the commit and the Machine/User that generated the assembly.
+The informational version is displayed in the file's property window (see captures below). 
+SimpleGitVersion uses the implementation available in CSemVer.
+https://github.com/SimpleGitVersion/CSemVer-Net/blob/develop/CSemVer/InformationalVersion.cs
+
+It is this string: `$"{semVer} ({semVerShortForm}) - SHA1: {commitSha} - CommitDate: {commitDateUtc.ToString( "u" )}"`
+        
+Note that is has no contextual information like user name or build machine name to ease reproducible builds.
 
 ## Windows File Version (AssemblyFileVersion)
 Each CSemVer version is associated to a unique number between 1 (v0.0.0-alpha) and 4000050000000000000 (v99999.49999.9999). This number requires 63 bits: a positive long (signed 64 bits integer) is enough.
