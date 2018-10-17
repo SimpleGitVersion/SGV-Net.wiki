@@ -5,9 +5,7 @@ For its **semantic version**, SimpleGitVersion uses the commit's time down to th
 
 > 0.0.0--ci.2015-03-14T19-06-24-42.develop
 
-As you can see the base tag is added as the version build metadata.
-
-**To support NuGet V2**, things get a little bit more complicated because of the 20 characters limit.
+**To support the short form**, things get a little bit more complicated because of the 20 characters limit.
 SimpleGitVersion uses the number of seconds between the commit's time and the 1<sup>st</sup> of january 2015,
 and this number of seconds is expressed in base 36 padded on 7 chars: 1000 years fit into 7 chars.
 
@@ -15,4 +13,4 @@ We also use `--` trick.
 
 > 0.0.0--00yI6aT-develop
 
-The code is [here](https://github.com/SimpleGitVersion/SGV-Net/blob/master/SimpleGitVersion.Core/RepositoryInfo/CIReleaseInfo.cs#L90-L103).
+The code is [here](https://github.com/SimpleGitVersion/CSemVer-Net/blob/develop/CSemVer/CIBuildDescriptor.cs#L81).
